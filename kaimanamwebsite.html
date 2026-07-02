@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaimanam Caterings | Dharshini Kaimanam</title>
+    
+    <!-- SVG Favicon in Blue and White -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='45' fill='%23003366'/%3E%3Cpath d='M35 30 L65 30 L50 70 Z' fill='%23ffffff'/%3E%3C/svg%3E">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary: #0f4c81;     /* Classic Royal Blue */
+            --primary-dark: #0a3154;/* Deep Navy Blue */
+            --accent: #3b82f6;      /* Vibrant Sky Blue */
+            --bg-light: #f8fafc;    /* Clean Ice-White */
+            --white: #ffffff;
+            --dark: #1e293b;        /* Deep Slate Gray */
+            --gray: #64748b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Elegant Navigation */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            padding: 1.2rem 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        /* Wordmark Logo */
+        .logo-container {
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .wordmark {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: 1px;
+            line-height: 1;
+        }
+
+        .wordmark span {
+            display: block;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        nav a:hover {
+            color: var(--primary);
+        }
+
+        /* Hero / Introduction Split Layout */
+        .hero-section {
+            background: linear-gradient(135deg, var(--white) 60%, #eef2f6 100%);
+            padding: 6rem 8% 5rem 8%;
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            align-items: center;
+            gap: 4rem;
+        }
+
+        .hero-content h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--primary-dark);
+            line-height: 1.15;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero-content h1 span {
+            color: var(--accent);
+            font-style: italic;
+        }
+
+        .hero-content p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 2.5rem;
+            max-width: 600px;
+        }
+
+        /* sister's image styling */
+        .hero-image-wrapper {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Circular framing to present 185175.png beautifully */
+        .chef-avatar {
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 8px solid var(--white);
+            box-shadow: 0 20px 40px rgba(15, 76, 129, 0.15);
+            background-color: var(--bg-light);
+            z-index: 2;
+        }
+
+        .chef-avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transform: scale(1.02);
+        }
+
+        .decorative-ring {
+            position: absolute;
+            width: 360px;
+            height: 360px;
+            border: 2px dashed var(--accent);
+            border-radius: 50%;
+            animation: rotateRing 40s linear infinite;
+            opacity: 0.5;
+            z-index: 1;
+        }
+
+        @keyframes rotateRing {
+            100% { transform: rotate(360deg); }
+        }
+
+        .tag-badge {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-bottom: 1.2rem;
+            letter-spacing: 1px;
+        }
+
+        /* Action Buttons */
+        .btn {
+            background-color: var(--primary);
+            color: var(--white);
+            padding: 0.9rem 2.2rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+            display: inline-block;
+            box-shadow: 0 4px 14px rgba(15, 76, 129, 0.2);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(15, 76, 129, 0.3);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--primary-dark);
+            border: 2px solid var(--primary);
+            margin-left: 1rem;
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--bg-light);
+            box-shadow: none;
+            color: var(--primary-dark);
+        }
+
+        /* Stats Strip */
+        .stats-section {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 3rem 8%;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-item h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            color: var(--accent);
+            margin-bottom: 0.25rem;
+        }
+
+        .stat-item p {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #cbd5e1;
+        }
+
+        /* Services Grid Layout */
+        .services-section {
+            padding: 6rem 8%;
+            background-color: var(--bg-light);
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+        }
+
+        .section-header p {
+            color: var(--gray);
+            margin-top: 0.5rem;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .service-card {
+            background-color: var(--white);
+            padding: 3rem 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.01), 0 10px 15px rgba(0,0,0,0.02);
+            border: 1px solid #eef2f6;
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .service-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .service-card h3::before {
+            content: '';
+            display: inline-block;
+            width: 12px;
+            height: 12px;
+            background-color: var(--accent);
+            border-radius: 50%;
+        }
+
+        .service-card ul {
+            list-style: none;
+        }
+
+        .service-card li {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .service-card li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Business Objective Section */
+        .vision-section {
+            padding: 6rem 8%;
+            background-color: var(--white);
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .vision-content h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+        }
+
+        .vision-content p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .vision-quote {
+            border-left: 4px solid var(--accent);
+            padding-left: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            font-size: 1.2rem;
+            color: var(--primary-dark);
+            margin-top: 2rem;
+        }
+
+        /* Contact Section / Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 5rem 8% 2rem 8%;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 4rem;
+            max-width: 1200px;
+            margin: 0 auto 4rem auto;
+        }
+
+        .footer-about h4 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-about p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            max-width: 400px;
+        }
+
+        .footer-col h5 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .footer-col p {
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        .footer-col a {
+            color: var(--white);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            font-size: 0.95rem;
+            transition: color 0.2s;
+        }
+
+        .footer-col a:hover {
+            color: var(--accent);
+        }
+
+        .social-row {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-row a {
+            background-color: rgba(255, 255, 255, 0.08);
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .social-row a:hover {
+            background-color: var(--accent);
+            color: var(--white);
+        }
+
+        .bottom-bar {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 2rem;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #94a3b8;
+        }
+
+        /* Dialogue Box (Contact Modal) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(10, 37, 64, 0.7);
+            backdrop-filter: blur(4px);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            padding: 1.5rem;
+        }
+
+        .modal-box {
+            background-color: var(--white);
+            padding: 3rem;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 550px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+            animation: scaleIn 0.3s ease-out;
+        }
+
+        @keyframes scaleIn {
+            from { transform: scale(0.95); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 1.5rem;
+            right: 1.5rem;
+            background: none;
+            border: none;
+            font-size: 2rem;
+            line-height: 1;
+            cursor: pointer;
+            color: var(--gray);
+            transition: color 0.2s;
+        }
+
+        .close-modal:hover {
+            color: var(--dark);
+        }
+
+        .modal-box h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin-bottom: 0.5rem;
+        }
+
+        .modal-box p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            margin-bottom: 2rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 0.5rem;
+            color: var(--primary-dark);
+        }
+
+        .form-group input, 
+        .form-group textarea, 
+        .form-group select {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 0.95rem;
+            color: var(--dark);
+            background-color: var(--white);
+            transition: border-color 0.2s;
+        }
+
+        .form-group input:focus, 
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+
+        .two-inputs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        /* Responsive Layouts */
+        @media (max-width: 968px) {
+            .hero-section {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 3rem;
+                padding-top: 4rem;
+            }
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero-image-wrapper {
+                order: -1;
+            }
+            .vision-section {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .footer-grid {
+                grid-template-columns: 1fr;
+                gap: 2.5rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .two-inputs {
+                grid-template-columns: 1fr;
+                gap: 0;
+            }
+            .hero-content h1 {
+                font-size: 2.6rem;
+            }
+            .chef-avatar {
+                width: 260px;
+                height: 260px;
+            }
+            .decorative-ring {
+                width: 300px;
+                height: 300px;
+            }
+            header {
+                flex-direction: column;
+                gap: 1.2rem;
+            }
+            nav {
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header>
+        <a href="#" class="logo-container">
+            <div class="wordmark">
+                KAIMANAM
+                <span>Caterings</span>
+            </div>
+        </a>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#about">About Dharshini</a>
+            <a href="#contact" class="btn" style="padding: 0.6rem 1.5rem;" onclick="openDialogue(event)">Book Now</a>
+        </nav>
+    </header>
+
+    <!-- Main Hero Split Screen -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <span class="tag-badge">Serving All Over Tamil Nadu</span>
+            <h1>Authentic Heritage, <span>Flawlessly Served</span></h1>
+            <p>Led by Dharshini Kaimanam, we transform your landmark gatherings into unforgettable culinary events with premium food preparation, strict safety compliance, and a devotion to 100% customer satisfaction.</p>
+            <div>
+                <button class="btn" onclick="openDialogue()">Request Custom Quote</button>
+                <a href="#services" class="btn btn-secondary">Explore Menu Options</a>
+            </div>
+        </div>
+        
+        <div class="hero-image-wrapper">
+            <!-- Decorative spinning frame backing the portrait -->
+            <div class="decorative-ring"></div>
+            <!-- sister's image verbatim reference -->
+            <div class="chef-avatar">
+                <img src="dharshiniakka.png" alt="Dharshini Kaimanam - Founder of Kaimanam Caterings">
+            </div>
+        </div>
+    </section>
+
+    <!-- Live Performance Stat Strip -->
+    <section class="stats-section">
+        <div class="stat-item">
+            <h3>50,000+</h3>
+            <p>Happy Customers</p>
+        </div>
+        <div class="stat-item">
+            <h3>5,000</h3>
+            <p>Max Gathering Served</p>
+        </div>
+        <div class="stat-item">
+            <h3>50+</h3>
+            <p>Dedicated Team Members</p>
+        </div>
+        <div class="stat-item">
+            <h3>2023</h3>
+            <p>Performing Since</p>
+        </div>
+    </section>
+
+    <!-- Detailed Services Offered Grid -->
+    <section class="services-section" id="services">
+        <div class="section-header">
+            <h2>Our Catering Verticals</h2>
+            <p>Expertly tailored menus curated by our passionate culinary crew.</p>
+        </div>
+        
+        <div class="services-grid">
+            <!-- Wedding -->
+            <div class="service-card">
+                <h3>Wedding Catering</h3>
+                <ul>
+                    <li>Premium Wedding Catering</li>
+                    <li>Traditional & Custom Menus</li>
+                    <li>Outdoor Feast Logistics</li>
+                    <li>Complete Reception Catering</li>
+                </ul>
+            </div>
+            
+            <!-- Corporate -->
+            <div class="service-card">
+                <h3>Corporate Food Services</h3>
+                <ul>
+                    <li>Corporate Cafeterias</li>
+                    <li>Industrial Canteen Services</li>
+                    <li>Corporate Meal Programs</li>
+                    <li>Institutional Event Feasts</li>
+                </ul>
+            </div>
+            
+            <!-- Social Events -->
+            <div class="service-card">
+                <h3>Milestone Celebrations</h3>
+                <ul>
+                    <li>Traditional Ear Piercing Events</li>
+                    <li>Age Attending Functions</li>
+                    <li>Birthday & Theme Parties</li>
+                    <li>Retirement Celebrations</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Dharshini & Culinary Vision -->
+    <section class="vision-section" id="about">
+        <div>
+            <!-- Showcase styling showing elegant placement of the image file as a mini accent badge -->
+            <img src="dharshiniakka.png" alt="Dharshini Kaimanam" style="width: 100%; max-height: 400px; object-fit: cover; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);">
+        </div>
+        <div class="vision-content">
+            <h2>Crafting the Extraordinary in Traditional Form</h2>
+            <p>Running successfully with the heartfelt blessings of our beloved clients and guests, the kitchen is our dream place. We handle each ingredient whole-heartedly, ensuring every recipe remains faithful to authentic South Indian tastes.</p>
+            <p>We strictly adhere to all food safety regulations and guarantee on-time delivery across every corner of Tamil Nadu. Our devotion is in bringing your event's distinct vision to life.</p>
+            
+            <div class="vision-quote">
+                "We listen to you, honor traditional culinary practices of creation, and bring perfect taste to the table."
+                <br><strong style="font-family: 'Plus Jakarta Sans', sans-serif; font-size: 0.95rem; color: var(--primary); display: block; margin-top: 0.5rem; font-style: normal;">— Dharshini Kaimanam, Founder</strong>
+            </div>
+        </div>
+    </section>
+
+    <!-- Professional Footer containing verified contact points -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <h4>Kaimanam Caterings</h4>
+                <p>Delivering authentic flavor and exceptional hospitality across Tamil Nadu. We adhere strictly to national food safety guidelines.</p>
+                <div class="social-row">
+                    <a href="https://instagram.com/kaimanamcaterings" target="_blank">Instagram</a>
+                    <a href="https://youtube.com/@kaimanamcaterings" target="_blank">YouTube</a>
+                    <a href="https://facebook.com/KaimanamCaterings" target="_blank">Facebook</a>
+                </div>
+            </div>
+            
+            <div class="footer-col">
+                <h5>The Kitchen & Office</h5>
+                <p style="white-space: pre-line;">50/40, 100ft road, 
+                Raghavareddy colony, Zaffarkhanpet, 
+                Ashok Nagar, Chennai - 600083
+                Tamil Nadu, India</p>
+            </div>
+            
+            <div class="footer-col">
+                <h5>Enquiries & Contact</h5>
+                <a href="tel:+919342621650">Call: +91 93426 21650</a>
+                <a href="tel:+919962621650">Call: +91 99626 21650</a>
+                <a href="mailto:dharshini.raksha@gmail.com">dharshini.raksha@gmail.com</a>
+            </div>
+        </div>
+        
+        <div class="bottom-bar">
+            &copy; 2026 Kaimanam Caterings. Built beautifully in White & Blue for Dharshini.
+        </div>
+    </footer>
+
+    <!-- Dialogue Box Modal (Booking Form) -->
+    <div class="modal-overlay" id="bookingModal" onclick="checkCloseOutside(event)">
+        <div class="modal-box">
+            <button class="close-modal" onclick="closeDialogue()">&times;</button>
+            <h3>Connect with Dharshini</h3>
+            <p>Tell us about your upcoming event, guest count, and timeline.</p>
+            
+            <form action="mailto:dharshini.raksha@gmail.com" method="POST" enctype="text/plain">
+                <div class="form-group">
+                    <label for="name">Your Full Name</label>
+                    <input type="text" id="name" name="Client Name" required placeholder="e.g., Rajesh Kumar">
+                </div>
+                
+                <div class="two-inputs">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="Phone Number" required placeholder="e.g., 99626 21650">
+                    </div>
+                    <div class="form-group">
+                        <label for="event_date">Event Date</label>
+                        <input type="date" id="event_date" name="Date of Event" required>
+                    </div>
+                </div>
+
+                <div class="two-inputs">
+                    <div class="form-group">
+                        <label for="guests">Estimated Guests</label>
+                        <input type="number" id="guests" name="Expected Guest Count" placeholder="e.g., 500" min="50">
+                    </div>
+                    <div class="form-group">
+                        <label for="location">Location (Tamil Nadu)</label>
+                        <input type="text" id="location" name="Event Location" placeholder="e.g., Madurai / Chennai" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Details & Preferences</label>
+                    <textarea id="message" name="Event Menu Vision" rows="3" placeholder="Tell us if you need Wedding, Corporate Canteen, or Ear Piercing catering details..."></textarea>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">Submit Inquiry to Dharshini</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Scripting Dialog Mechanics -->
+    <script>
+        function openDialogue(event) {
+            if (event) event.preventDefault();
+            document.getElementById('bookingModal').style.display = 'flex';
+        }
+
+        function closeDialogue() {
+            document.getElementById('bookingModal').style.display = 'none';
+        }
+
+        function checkCloseOutside(event) {
+            if (event.target.classList.contains('modal-overlay')) {
+                closeDialogue();
+            }
+        }
+    </script>
+</body>
+</html>
+
